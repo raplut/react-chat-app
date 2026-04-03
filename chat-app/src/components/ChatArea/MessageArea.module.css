@@ -1,0 +1,6 @@
+.MessageArea{
+    flex: 1;
+    overflow-y: auto;
+    background: #3a3a3e;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}

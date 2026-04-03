@@ -1,0 +1,7 @@
+.ChatArea {
+  flex: 1;
+  background: #3a3a3e;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}

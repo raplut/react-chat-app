@@ -1,0 +1,5 @@
+.ContactsList{
+    flex: 1;
+    overflow-y: auto;
+    background: #2a2a2e;
+}
