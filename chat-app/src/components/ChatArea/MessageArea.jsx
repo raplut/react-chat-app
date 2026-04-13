@@ -1,9 +1,11 @@
 import styles from "./MessageArea.module.css";
 
-export default function MessageArea() {
+export default function MessageArea({messages}) {
   return (
     <div className={styles.MessageArea}>
-      Message Area
+      {messages.map((msg, index) => (
+        <div key={index} className={styles.MessageBubble}>{msg}</div>
+      ))}
     </div>
   );
 }

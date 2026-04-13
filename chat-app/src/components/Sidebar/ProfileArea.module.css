@@ -3,4 +3,19 @@
   background: #2a2a2e;
   height: 140px;
   border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ProfilePic{
+    width: 70px;
+    height: 70px;
+}
+
+.ProfileName {
+    color: white;
+    font-size: 30px;
+    font-weight: 600;
 }
