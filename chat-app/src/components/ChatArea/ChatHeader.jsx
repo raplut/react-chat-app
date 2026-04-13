@@ -3,7 +3,8 @@ import styles from "./ChatHeader.module.css";
 export default function ChatHeader() {
   return (
     <div className={styles.ChatHeader}>
-      Chat Header
+      <img className={styles.ProfilePic} src="src/assets/profile-icon.png" alt="profile"></img>
+      <p className={styles.ProfileName}>Alice</p>
     </div>
   );
 }

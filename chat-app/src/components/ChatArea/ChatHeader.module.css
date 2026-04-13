@@ -1,5 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 .ChatHeader {
     height: 100px;
     background: #30302e;
     border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ProfilePic{
+    width: 60px;
+    height: 60px;
+}
+
+.ProfileName {
+    color: white;
+    font-size: 25px;
+    font-weight: 600;
 }
