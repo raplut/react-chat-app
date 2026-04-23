@@ -14,22 +14,24 @@ function App() {
     email: "dev@test.com"
   });
 
+  const [chatId, setChatId] = useState(null);
+
   //useEffect(() => {
-  //  const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-  //    setUser(currentUser);
+    //const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      //setUser(currentUser);
   //});
 
-  //  return () => unsubscribe();
+   //return () => unsubscribe();
   //}, []);
 
   //if (!user) {
-   // return <Auth />;
+    //return <Auth />;
   //}
 
   return (
     <div style={{ display: "flex", height: "100vh"}}>
-      <Sidebar />
-      <ChatArea user={user} chatId="ObVP398WqXi47RxpO3r" />
+      <Sidebar user={user} setChatId={setChatId}/>
+      <ChatArea user={user} chatId={chatId} />
     </div>
   );
 }

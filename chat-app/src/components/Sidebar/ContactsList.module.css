@@ -3,3 +3,12 @@
     overflow-y: auto;
     background: #2a2a2e;
 }
+
+.ChatItem {
+  cursor: pointer;
+  padding: 10px;
+}
+
+.ChatItem:hover {
+  background-color: #f0f0f0;
+}

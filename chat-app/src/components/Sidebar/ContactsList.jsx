@@ -1,9 +1,13 @@
 import styles from "./ContactsList.module.css";
 
-export default function ContactsList() {
+export default function ContactsList({chats, setChatId}) {
   return (
-    <div className={styles.ContactsList}>
-      Contacts List
+    <div>
+      {chats.map((chat) => (
+        <div key={chat.id} onClick={() => setChatId(chat.id)} className={styles.ChatItem}>
+          {chat.name}
+        </div>
+      ))}
     </div>
   );
 }

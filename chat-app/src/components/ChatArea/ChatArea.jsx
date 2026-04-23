@@ -58,7 +58,7 @@ const sendMessage = async (text) => {
 
   return (
     <div className={styles.ChatArea}>
-      <ChatHeader/>
+      <ChatHeader name={chatId}/>
       <MessageArea messages={messages}/>
       <MessageInput onSend={sendMessage}/>
     </div>
