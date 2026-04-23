@@ -1,16 +1,60 @@
-import {useState} from "react"
+import {useEffect, useState} from "react"
 import styles from "./ChatArea.module.css";
 import ChatHeader from "./ChatHeader";
 import MessageArea from "./MessageArea";
 import MessageInput from "./MessageInput";
 
-export default function ChatArea() {
+import { db } from "../../firebase"; // adjust path if needed
+import {
+  collection,
+  addDoc,
+  serverTimestamp,
+  query,
+  orderBy,
+  onSnapshot,
+} from "firebase/firestore";
+
+export default function ChatArea({user, chatId}) {
   const [messages, setMessages] = useState([])
 
-  const sendMessage = (text) => {
-    if (!text.trim()) return;
-    setMessages((prev) => [...prev, text])
+  useEffect(() => {
+    if (!chatId) return;
+    const q = query(
+      collection(db, `chats/${chatId}/messages`),
+      orderBy("createdAt", "asc")
+    );
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const msgs = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setMessages(msgs);
+    },
+    (error) => {
+      console.error("Firestore snapshot error:", error);
+    }
+  );
+
+  return () => unsubscribe();
+}, [chatId]);
+
+const sendMessage = async (text) => {
+  console.log("TRYING TO SEND:", text);
+  if (!text.trim()) return;
+
+  try{
+  const ref = await addDoc(collection(db, `chats/${chatId}/messages`), {
+    text,
+    senderId: user.uid,
+    createdAt: Date.now(),
+    timestamp: serverTimestamp(),
+  });
+    console.log("MESSAGE WRITTEN:", ref.id);
+  } catch (err) {
+    console.error("Failed to send message:", err);
   }
+};
 
   return (
     <div className={styles.ChatArea}>

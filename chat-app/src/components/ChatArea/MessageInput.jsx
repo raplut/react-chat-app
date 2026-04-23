@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import styles from "./MessageInput.module.css"
 
 export default function MessageInput({onSend}) {
