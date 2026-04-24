@@ -49,7 +49,7 @@ const createChat = async () => {
   return (
     <div className={styles.Sidebar}>
       <ProfileArea user={user}/>
-      <button onClick={createChat} className={styles.NewChatBtn}>+ New Chat</button>
+      <button onClick={createChat} className={styles.NewChatBtn}>Create New Chat</button>
       <ContactsList chats={chats} setChatId={setChatId}/>
     </div>
   );

@@ -2,4 +2,24 @@
   width: 400px;
   background: #2a2a2e;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.NewChatBtn {
+  height: 75px;
+  flex-shrink: 0;
+  background-color: #30302e;
+  color: white;
+  font-size: large;
+  text-align: left;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.NewChatBtn:hover {
+  background-color: rgba(255,255,255,0.1);
 }
