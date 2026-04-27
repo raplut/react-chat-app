@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { auth } from '../../firebase'
+import { auth, db } from '../../firebase'
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
+import { doc, setDoc } from 'firebase/firestore'
 import './Auth.css'
 
 function Auth() {
@@ -18,9 +19,18 @@ function Auth() {
     }
   }
 
-  const handleSignUp = async () => {
+    const handleSignUp = async () => {
     try {
-      await createUserWithEmailAndPassword(auth, email, password)
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password)
+      const user = userCredential.user
+
+      await setDoc(doc(db, "users", user.uid), {
+        name: name,
+        email: email,
+        uid: user.uid,
+        createdAt: Date.now()
+      })
+
     } catch (err) {
       setError(err.message)
     }
@@ -61,4 +71,4 @@ function Auth() {
   )
 }
 
-export default Auth;
+export default Auth;  
