@@ -9,24 +9,21 @@ import { auth } from "./firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
 function App() {
-  const [user, setUser] = useState({
-    uid: "dev-user",
-    email: "dev@test.com"
-  });
+  const [user, setUser] = useState(null);
 
   const [chatId, setChatId] = useState(null);
 
-  //useEffect(() => {
-    //const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      //setUser(currentUser);
-  //});
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+  });
 
-   //return () => unsubscribe();
-  //}, []);
+   return () => unsubscribe();
+  }, []);
 
-  //if (!user) {
-    //return <Auth />;
-  //}
+  if (!user) {
+    return <Auth />;
+  }
 
   return (
     <div style={{ display: "flex", height: "100vh"}}>
