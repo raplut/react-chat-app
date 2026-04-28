@@ -10,16 +10,26 @@ import { onAuthStateChanged } from "firebase/auth";
 
 function App() {
   const [user, setUser] = useState(null);
-
+  const [loading, setLoading] = useState(true);
   const [chatId, setChatId] = useState(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-  });
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    if (currentUser) {
+      await currentUser.reload();
+        setUser(auth.currentUser);
+      } else {
+        setUser(null);
+      }
+      setLoading(false);
+    });
 
    return () => unsubscribe();
   }, []);
+
+  if (loading) {
+    return null;
+  }
 
   if (!user) {
     return <Auth />;
