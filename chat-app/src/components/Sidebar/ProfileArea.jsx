@@ -3,7 +3,6 @@ import styles from "./ProfileArea.module.css";
 import { auth } from "../../firebase";
 import { signOut } from "firebase/auth";
 
-export default function ProfileArea({user}) {
 export default function ProfileArea({ user }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -12,10 +11,6 @@ export default function ProfileArea({ user }) {
   };
 
   return (
-    <div className={styles.ProfileArea}>
-      <img className={styles.ProfilePic} src="src/assets/profile-icon.png" alt="profile"></img>
-      <p className={styles.ProfileName}>{user?.uid}</p>
-    </div>
     <>
       <div className={styles.ProfileArea} onClick={() => setIsOpen(true)} style={{ cursor: "pointer" }}>
         <img className={styles.ProfilePic} src="src/assets/profile-icon.png" alt="profile"></img>
