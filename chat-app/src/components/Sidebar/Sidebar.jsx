@@ -1,5 +1,5 @@
 import {useState, useEffect} from "react";
-import {collection, onSnapshot, addDoc} from "firebase/firestore";
+import { collection, onSnapshot, addDoc, where, query, getDocs } from "firebase/firestore";
 import {db} from "../../firebase";
 
 import styles from "./Sidebar.module.css";
@@ -12,39 +12,54 @@ export default function Sidebar({user, setChatId}) {
   console.log("Sidebar props:", { user, setChatId });
 
   useEffect(() => {
-    const unsubscribe = onSnapshot(
+  const unsubscribe = onSnapshot(
+    query(
       collection(db, "chats"),
-      (snapshot) => {
-        const chatList = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        setChats(chatList);
-      }
-    );
-
-    return () => unsubscribe();
+      where("participants", "array-contains", user.uid)
+    ),
+    (snapshot) => {
+      const chatList = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setChats(chatList);
+    }
+  );
+  return () => unsubscribe();
   }, []);
 
-const createChat = async () => {
-  const name = prompt("Enter chat name");
-  if (!name || !name.trim()) return;
+    const createChat = async () => {
+    const name = prompt("Enter chat name");
+    if (!name || !name.trim()) return;
 
-  try {
-    const docRef = await addDoc(collection(db, "chats"), {
-      name: name.trim(),
-      createdBy: user.uid,
-      createdAt: Date.now()
-    });
+    const inviteEmail = prompt("Enter the email of the user to invite");
+    if (!inviteEmail || !inviteEmail.trim()) return;
 
-    console.log("Chat created:", docRef.id);
+    try {
+      const usersRef = collection(db, "users");
+      const q = query(usersRef, where("email", "==", inviteEmail.trim()));
+      const snapshot = await getDocs(q);
 
-    setChatId(docRef.id);
+      if (snapshot.empty) {
+        alert("No user found with that email");
+        return;
+      }
 
-  } catch (err) {
-    console.error("Error creating chat:", err);
-  }
-};
+      const invitedUser = snapshot.docs[0].data();
+
+      const docRef = await addDoc(collection(db, "chats"), {
+        name: name.trim(),
+        createdBy: user.uid,
+        participants: [user.uid, invitedUser.uid],
+        createdAt: Date.now()
+      });
+
+      setChatId(docRef.id);
+
+    } catch (err) {
+      console.error("Error creating chat:", err);
+    }
+  };
 
   return (
     <div className={styles.Sidebar}>

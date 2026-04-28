@@ -35,3 +35,17 @@
   border-style: solid;
   border-color: #0078d4 transparent transparent transparent;
 }
+
+.MessageBubbleOther {
+    background-color: #3d3d3d;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 18px 18px 18px 4px;
+    margin: 5px 0;
+    max-width: 65%;
+    width: fit-content;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    margin-right: auto;
+    font-size: 25px;
+}
