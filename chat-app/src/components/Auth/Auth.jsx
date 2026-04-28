@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { auth, db } from '../../firebase'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile} from 'firebase/auth'
 import { doc, setDoc } from 'firebase/firestore'
 import './Auth.css'
 
@@ -23,6 +23,9 @@ function Auth() {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password)
       const user = userCredential.user
+
+      await updateProfile(user, { displayName: name })
+      await user.reload()
 
       await setDoc(doc(db, "users", user.uid), {
         name: name,

@@ -14,7 +14,7 @@ export default function ProfileArea({ user }) {
     <>
       <div className={styles.ProfileArea} onClick={() => setIsOpen(true)} style={{ cursor: "pointer" }}>
         <img className={styles.ProfilePic} src="src/assets/profile-icon.png" alt="profile"></img>
-        <p className={styles.ProfileName}>{user?.email}</p>
+        <p className={styles.ProfileName}>{user?.displayName}</p>
       </div>
 
       {isOpen && (

@@ -12,10 +12,23 @@ import {
   query,
   orderBy,
   onSnapshot,
+  doc,
+  getDoc,
 } from "firebase/firestore";
 
 export default function ChatArea({user, chatId}) {
   const [messages, setMessages] = useState([])
+  const [chat, setChat] = useState(null)
+
+  useEffect(() => {
+    if (!chatId) return;
+    const fetchChat = async () => {
+      const docSnap = await getDoc(doc(db, "chats", chatId));
+      if (docSnap.exists()) setChat(docSnap.data());
+    };
+    fetchChat();
+  }, [chatId]);
+
 
   useEffect(() => {
     if (!chatId) return;
@@ -58,7 +71,7 @@ const sendMessage = async (text) => {
 
   return (
     <div className={styles.ChatArea}>
-      <ChatHeader name={chatId}/>
+      <ChatHeader name={chat?.name}/>
       <MessageArea messages={messages} user={user}/>
       <MessageInput onSend={sendMessage}/>
     </div>
