@@ -5,7 +5,7 @@ export default function ContactsList({chats, setChatId}) {
     <div className={styles.ContactsList}>
       {chats.map((chat) => (
         <div key={chat.id} onClick={() => setChatId(chat.id)} className={styles.ChatItem}>
-          {chat.name}
+          {chat.otherName}
         </div>
       ))}
     </div>

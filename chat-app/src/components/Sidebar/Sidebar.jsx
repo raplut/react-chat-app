@@ -1,5 +1,5 @@
 import {useState, useEffect} from "react";
-import { collection, onSnapshot, addDoc, where, query, getDocs } from "firebase/firestore";
+import { collection, onSnapshot, addDoc, where, query, getDocs, getDoc, doc } from "firebase/firestore";
 import {db} from "../../firebase";
 
 import styles from "./Sidebar.module.css";
@@ -20,10 +20,24 @@ export default function Sidebar({user, setChatId}) {
       collection(db, "chats"),
       where("participants", "array-contains", user.uid)
     ),
-    (snapshot) => {
-      const chatList = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
+    async (snapshot) => {
+      const chatList = await Promise.all(snapshot.docs.map(async (document) => {
+        const chatData = document.data();
+        const otherUid = chatData.participants.find(uid => uid !== user.uid);
+        let otherName = "Unknown";
+
+        if (otherUid) {
+          const userSnap = await getDoc(doc(db, "users", otherUid));
+          if (userSnap.exists()) {
+            otherName = userSnap.data().name;
+          }
+        }
+
+        return {
+          id: document.id,
+          ...chatData,
+          otherName
+        };
       }));
       setChats(chatList);
     }
@@ -31,11 +45,11 @@ export default function Sidebar({user, setChatId}) {
   return () => unsubscribe();
   }, []);
 
-    const openModal = () => {
-      setInviteEmail("");
-      setModalError("");
-      setShowModal(true);
-    };
+  const openModal = () => {
+    setInviteEmail("");
+    setModalError("");
+    setShowModal(true);
+  };
 
   const createChat = async () => {
     if (!inviteEmail.trim()) {
@@ -75,7 +89,8 @@ export default function Sidebar({user, setChatId}) {
   <div className={styles.Sidebar}>
     <ProfileArea user={user}/>
     <button onClick={openModal} className={styles.NewChatBtn}>Create New Chat</button>
-    <ContactsList chats={chats} setChatId={setChatId}/>
+    <ContactsList chats={chats} setChatId={setChatId} user={user}/>
+    
 
     {showModal && (
       <div onClick={() => setShowModal(false)} style={{
