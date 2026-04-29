@@ -19,12 +19,25 @@ import {
 export default function ChatArea({user, chatId}) {
   const [messages, setMessages] = useState([])
   const [chat, setChat] = useState(null)
+  const [otherUserName, setOtherUserName] = useState("")
 
   useEffect(() => {
     if (!chatId) return;
     const fetchChat = async () => {
       const docSnap = await getDoc(doc(db, "chats", chatId));
-      if (docSnap.exists()) setChat(docSnap.data());
+      if (docSnap.exists()) {
+        const chatData = docSnap.data();
+        setChat(chatData);
+
+        const otherUid = chatData.participants.find(uid => uid !== user.uid);
+
+        if (otherUid) {
+          const userSnap = await getDoc(doc(db, "users", otherUid));
+          if (userSnap.exists()) {
+            setOtherUserName(userSnap.data().name);
+          }
+        }
+      }
     };
     fetchChat();
   }, [chatId]);
@@ -71,7 +84,7 @@ const sendMessage = async (text) => {
 
   return (
     <div className={styles.ChatArea}>
-      <ChatHeader name={chat?.name}/>
+      <ChatHeader name={otherUserName}/>
       <MessageArea messages={messages} user={user}/>
       <MessageInput onSend={sendMessage}/>
     </div>
