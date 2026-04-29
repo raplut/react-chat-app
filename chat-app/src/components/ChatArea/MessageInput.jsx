@@ -13,7 +13,7 @@ export default function MessageInput({onSend}) {
     <div className={styles.MessageInput}>
       <input type="text" className={styles["user-input"]} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && sendMessage()} placeholder="Type your message..."></input>
       <button className={styles["send-btn"]} onClick={sendMessage}> 
-        <img src="src/assets/send-icon.png" alt="send"></img>
+        <img src="send-icon.png" alt="send"></img>
       </button>
     </div>
   );
